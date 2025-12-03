@@ -6,6 +6,63 @@ Acá ponemos que hizo cada uno
 
 # Luis
 
+### Seleccioń de técnicas de codificación
+
+Analizando la cardinalidad de las **variables categóricas**, que tienen entre 959 y 54511 datos únicos, a continuación se presentan algunas técnicas que se manejan con alta cardinalidad:
+
+- TF-IDF: embedding, cardinalidad extremadamente alta, texto con contexto.
+- Hashing Encoding (HashEncoder): cardinalidad muy alta, garantiza cero leakage porque no depende del target
+- CatBoost Encoding: cardinalidad alta, depende del target... cuidado con el leakage
+- Binary encodig: cardinalidad media
+- OneHot encoding: cardinalidad baja
+
+| Variable          | datos únicos | Técnica seleccionada  |
+| ----------------- | ------------ | --------------------- |
+| conflict_name     | 1529         |  CatBoost             |
+| dyad_name         | 1771         |  CatBoost             |alta
+| adm_1             | 1682         |  CatBoost             |
+| adm_2             | 9366         |  Hashing              |
+| side_a            | 966          |  CatBoost             |
+| side_b            | 959          |  CatBoost             |
+| where_coordinates | 54511        |  TF-IDF+SVD truncated |
+| country           | 124          |  Binary,              |
+| region            | 5            |  One-hot              |
+| type_of_violence  | 3            |  One-hot              |
+
+
+
+### Transformación de variables Numéricas
+
+**Variables numéricas**
+Para estas se usa el standardScaler() de Scikit-learn
+
+**Fechas**
+
+Una fecha completa (por ejemplo, 2024-11-23) no es útil como número secuencial, porque:
+
+- no es lineal (diciembre no es “doce veces más” que enero),
+- mezcla año, mes, día y hora en un solo valor,
+- carece de interpretación para modelos lineales,
+- distorsiona relaciones temporales.
+
+La fecha solo es un contenedor de rasgos temporales que debes extraer.
+
+Dependiendo del tipo de problema, se derivan variables que capturan patrones temporales. Aquí tienes las más usadas, y cuándo sirven.
+
+Año: Sirve cuando el fenómeno cambia por tendencias macro (economía, conflicto, clima, participación política).
+
+Mes: Captura estacionalidad, clima, ciclos productivos, comportamiento social, temporadas.
+
+Día del mes: Puede capturar rutinas administrativas o eventos cíclicos.
+
+**Variables cíclicas (transformaciones seno y coseno)** (después del split): Para mes y día de la semana, estas transformaciones son útiles:
+
+~~~
+mes_sin = sin(2π * mes/12)
+mes_cos = cos(2π * mes/12)
+~~~
+
+
 
 # Ronald
 
